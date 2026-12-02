@@ -20,6 +20,25 @@ La arquitectura modular separa la carga, el procesamiento, los motores de codifi
 
 ---
 
+## Descargar la aplicación para Windows
+
+La versión compilada de **IMAGE OPTIMIZER** se distribuye como un archivo **ZIP** en la sección de Releases de GitHub. El ZIP contiene el ejecutable de la aplicación.
+
+**[Descargar IMAGE OPTIMIZER desde GitHub Releases](https://github.com/Pablitus666/IMAGE-OPTIMIZER/releases/latest)**
+
+1. Abre la página de Releases y descarga el archivo ZIP adjunto a la versión publicada.
+2. Extrae el contenido del ZIP en una carpeta de tu equipo.
+3. Ejecuta `IMAGE OPTIMIZER.exe`.
+
+No necesitas instalar Python ni las dependencias de desarrollo para utilizar el ejecutable distribuido.
+
+> **Nota sobre Windows:** el ejecutable está firmado con un certificado autofirmado. Aunque la firma puede verificarse, Windows SmartScreen podría mostrar una advertencia porque ese certificado no cuenta con la confianza automática de un certificado comercial.
+
+---
+
+
+---
+
 ![Social Preview](images/Preview.png)
 
 ---
@@ -541,7 +560,7 @@ pytest
 
 ## Compilación del ejecutable
 
-La aplicación puede empaquetarse como un ejecutable Windows mediante **PyInstaller** y el archivo `image_optimizer.spec`.
+La aplicación puede empaquetarse desde el código fuente como un ejecutable Windows mediante **PyInstaller** y el archivo `image_optimizer.spec`. Si solo quieres utilizar la aplicación, descarga el ZIP publicado en [GitHub Releases](https://github.com/Pablitus666/IMAGE-OPTIMIZER/releases/latest); no es necesario compilarla.
 
 Instala la herramienta de compilación:
 

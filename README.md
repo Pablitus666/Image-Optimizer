@@ -20,25 +20,6 @@ La arquitectura modular separa la carga, el procesamiento, los motores de codifi
 
 ---
 
-## Descargar la aplicación para Windows
-
-La versión compilada de **IMAGE OPTIMIZER** se distribuye como un archivo **ZIP** en la sección de Releases de GitHub. El ZIP contiene el ejecutable de la aplicación.
-
-**[Descargar IMAGE OPTIMIZER desde GitHub Releases](https://github.com/Pablitus666/IMAGE-OPTIMIZER/releases/latest)**
-
-1. Abre la página de Releases y descarga el archivo ZIP adjunto a la versión publicada.
-2. Extrae el contenido del ZIP en una carpeta de tu equipo.
-3. Ejecuta `IMAGE OPTIMIZER.exe`.
-
-No necesitas instalar Python ni las dependencias de desarrollo para utilizar el ejecutable distribuido.
-
-> **Nota sobre Windows:** el ejecutable está firmado con un certificado autofirmado. Aunque la firma puede verificarse, Windows SmartScreen podría mostrar una advertencia porque ese certificado no cuenta con la confianza automática de un certificado comercial.
-
----
-
-
----
-
 ![Social Preview](images/Preview.png)
 
 ---
@@ -594,6 +575,22 @@ La aplicación distingue entre ejecución de desarrollo, portable e instalada. L
 
 ---
 
+## Descargar la aplicación para Windows
+
+La versión compilada de **IMAGE OPTIMIZER** se distribuye como un archivo **ZIP** en la sección de Releases de GitHub. El ZIP contiene el ejecutable de la aplicación.
+
+**[Descargar IMAGE OPTIMIZER desde GitHub Releases](https://github.com/Pablitus666/IMAGE-OPTIMIZER/releases/latest)**
+
+1. Abre la página de Releases y descarga el archivo ZIP adjunto a la versión publicada.
+2. Extrae el contenido del ZIP en una carpeta de tu equipo.
+3. Ejecuta `IMAGE OPTIMIZER.exe`.
+
+No necesitas instalar Python ni las dependencias de desarrollo para utilizar el ejecutable distribuido.
+
+> **Nota sobre Windows:** el ejecutable está firmado con un certificado autofirmado. Aunque la firma puede verificarse, Windows SmartScreen podría mostrar una advertencia porque ese certificado no cuenta con la confianza automática de un certificado comercial.
+
+---
+
 ## Notas importantes
 
 - Los originales permanecen intactos.
@@ -626,9 +623,13 @@ Se recomienda revisar los archivos de entrada y salida y conservar copias de seg
 
 ## Licencia
 
-No se especifica una licencia en los archivos del proyecto incluidos en esta distribución.
+IMAGE OPTIMIZER is licensed under the **MIT License**.
 
----
+Copyright (c) 2026 Walter Pablo Téllez Ayala
+
+You are free to use, modify, and distribute this software in accordance with the terms of the MIT License.
+
+See the [LICENSE](LICENSE) file for the full license text.
 
 ## 🤝 Contribuciones
 

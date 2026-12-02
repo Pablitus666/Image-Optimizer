@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMAGE OPTIMIZER</title>
+    <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <img class="logo-icon" src="../../../Assets/loguito.png" alt="IMAGE OPTIMIZER">
+                    <div class="logo-text">
+                        <h1>IMAGE OPTIMIZER</h1>
+                        <p>Image optimizer for the web</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="about-icon-button" id="btnAbout" type="button" aria-label="About" title="About"><span aria-hidden="true">i</span></button>
+                    <button class="btn btn-secondary" id="btnSettings">
+                        ⚙️ Settings
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main">
+            <!-- Left Panel: File Queue -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h2>Image Queue</h2>
+                    <div class="drop-zone" id="dropZone">
+                        <p class="drop-text">Drag images here</p>
+                        <p class="drop-hint">or click to browse</p>
+                        <input type="file" id="fileInput" multiple accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+                    </div>
+                    <button class="btn btn-primary btn-full" id="btnAddFolder">
+                        📁 Add Folder
+                    </button>
+                    <div class="queue-info">
+                        <span id="queueCount">0 images</span>
+                        <span id="queueSize">0 B</span>
+                    </div>
+                    <div class="queue-list" id="queueList">
+                        <!-- Dynamic items -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Panel: Configuration & Processing -->
+            <section class="content">
+                <!-- Configuration -->
+                <div class="panel panel-config">
+                    <div class="config-heading">
+                        <div class="config-heading-icon" aria-hidden="true">⚙</div>
+                        <div class="config-heading-copy">
+                            <div class="config-heading-eyebrow">PROCESS SETTINGS</div>
+                            <h2>Optimization Settings</h2>
+                            <p>Choose the format, profile, and image quality.</p>
+                        </div>
+                    </div>
+                    <div class="config-grid">
+                        <div class="config-item">
+                            <label>Output Format</label>
+                            <select id="outputFormat">
+                                <option value="webp">WebP</option>
+                                <option value="jpeg">JPEG</option>
+                                <option value="png">PNG</option>
+                            </select>
+                        </div>
+                        <div class="config-item">
+                            <label>Profile</label>
+                            <select id="profileSelect"></select>
+                        </div>
+                        <div class="config-item quality-control">
+                            <div class="quality-heading"><label for="qualitySlider">Compression Quality</label><strong id="qualityValue">80</strong></div>
+                            <input type="range" id="qualitySlider" min="0" max="100" value="80">
+                            <div class="quality-scale"><span>Smaller File</span><span>Higher Quality</span></div>
+                            <small id="qualityHelp">This value applies to all profile variants.</small>
+                        </div>
+                        <div class="config-item config-item-custom" id="customControls">
+                            <div class="custom-field">
+                                <label for="customWidth">Maximum Width</label>
+                                <div class="custom-field-control">
+                                    <input type="number" id="customWidth" min="1" placeholder="1200" aria-describedby="customWidthUnit">
+                                    <span id="customWidthUnit">px</span>
+                                </div>
+                            </div>
+                            <div class="custom-field">
+                                <label for="customHeight">Maximum Height</label>
+                                <div class="custom-field-control">
+                                    <input type="number" id="customHeight" min="1" placeholder="1200" aria-describedby="customHeightUnit">
+                                    <span id="customHeightUnit">px</span>
+                                </div>
+                            </div>
+                            <div class="custom-field">
+                                <label for="customQuality">Quality</label>
+                                <div class="custom-field-control">
+                                    <input type="number" id="customQuality" min="0" max="100" value="80" aria-describedby="customQualityUnit">
+                                    <span id="customQualityUnit">0–100</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-metadata">
+                        <h3>Metadata</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="preserveIcc" checked>
+                            <label for="preserveIcc">Preserve ICC Profile</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="preserveExif" checked>
+                            <label for="preserveExif">Preserve EXIF Metadata</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="removeOrientation" checked>
+                            <label for="removeOrientation">Correct EXIF Orientation</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual comparison -->
+                <div class="panel preview-panel">
+                    <div class="preview-heading">
+                        <div><h2>Visual Comparison</h2><p>Select an image from the queue to compare it before optimization.</p></div>
+                        <button class="btn btn-secondary" id="btnPreview">Preview</button>
+                    </div>
+                    <div class="preview-empty" id="previewEmpty">Select an image from the queue and click “Preview”.</div>
+                    <div class="preview-grid" id="previewGrid" style="display:none;">
+                        <div class="preview-card"><div class="preview-card-title">Original</div><img id="previewOriginal" alt="Original Image"><div class="preview-meta" id="previewOriginalMeta"></div></div>
+                        <div class="preview-card"><div class="preview-card-title">Optimized · <span id="previewFormat">WEBP</span></div><img id="previewOptimized" alt="Optimized preview"><div class="preview-meta" id="previewOptimizedMeta"></div></div>
+                    </div>
+                    <p class="preview-note" id="previewNote">The preview uses a sample up to 900 px. The displayed size is an estimate and may differ from the batch result.</p>
+                </div>
+
+                <!-- Destination -->
+                <div class="panel panel-destination">
+                    <h2>Output Folder</h2>
+                    <div class="path-row">
+                        <input type="text" id="outputPath" placeholder="Select output folder..." readonly>
+                        <button class="btn btn-secondary" id="btnSelectOutput">Browse</button>
+                    </div>
+                    <p class="path-hint">Original files remain unchanged</p>
+                </div>
+
+                <!-- Processing -->
+                <div class="panel panel-processing">
+                    <h2>Processing</h2>
+                    <div class="process-controls">
+                        <button class="btn btn-success btn-full" id="btnProcess">
+                            ▶ Start Optimization
+                        </button>
+                        <button class="btn btn-danger btn-full" id="btnCancel" style="display:none;">
+                            ⏹ Cancel
+                        </button>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span id="currentFile">No file selected</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-stats">
+                            <span id="statCompleted">0</span> /
+                            <span id="statTotal">0</span> files
+                        </div>
+                    </div>
+                    <div id="statusMessage" class="status-message"></div>
+                </div>
+
+                <!-- Results -->
+                <div class="panel panel-results" id="resultsPanel" style="display:none;">
+                    <h2>Results</h2>
+                    <div class="results-grid">
+                        <div class="result-card result-card-total">
+                            <div class="result-card-topline">
+                                <span class="result-icon" aria-hidden="true">▦</span>
+                                <span class="result-kicker">BATCH SUMMARY</span>
+                            </div>
+                            <div class="result-value" id="resTotal">0</div>
+                            <div class="result-label">Files Processed</div>
+                        </div>
+                        <div class="result-card success">
+                            <div class="result-value" id="resOk">0</div>
+                            <div class="result-label">Optimized</div>
+                        </div>
+                        <div class="result-card skip">
+                            <div class="result-value" id="resSkipped">0</div>
+                            <div class="result-label">Skipped</div>
+                        </div>
+                        <div class="result-card error">
+                            <div class="result-value" id="resError">0</div>
+                            <div class="result-label">Errors</div>
+                        </div>
+                        <div class="result-card cancel">
+                            <div class="result-value" id="resCancelled">0</div>
+                            <div class="result-label">Cancelled</div>
+                        </div>
+                    </div>
+                    <div class="results-savings">
+                        <div class="saving-item">
+                            <span class="saving-label">Original Size:</span>
+                            <span class="saving-value" id="resOriginalSize">0 B</span>
+                        </div>
+                        <div class="saving-item">
+                            <span class="saving-label">Final Size:</span>
+                            <span class="saving-value" id="resFinalSize">0 B</span>
+                        </div>
+                        <div class="saving-item saving-total">
+                            <span class="saving-label">Total Saved:</span>
+                            <span class="saving-value" id="resSavings">0 B</span>
+                        </div>
+                        <div class="saving-item saving-total">
+                            <span class="saving-label">Reduction:</span>
+                            <span class="saving-value" id="resReduction">0%</span>
+                        </div>
+                    </div>
+                    <section class="session-summary" aria-labelledby="sessionSummaryTitle">
+                        <div class="session-summary-heading">
+                            <div>
+                                <h3 id="sessionSummaryTitle">Session Statistics</h3>
+                                <p>Includes all batches processed since the last reset using Delete or “New Optimization”.</p>
+                            </div>
+                            <span class="session-total-pill"><strong id="sessionTotal">0</strong> files</span>
+                        </div>
+                        <div class="session-status-grid">
+                            <div><strong id="sessionOptimized">0</strong><span>Optimized</span></div>
+                            <div><strong id="sessionNoSavings">0</strong><span>No Savings</span></div>
+                            <div><strong id="sessionSkipped">0</strong><span>Skipped</span></div>
+                            <div><strong id="sessionErrors">0</strong><span>Errors</span></div>
+                            <div><strong id="sessionCancelled">0</strong><span>Cancelled</span></div>
+                        </div>
+                        <div class="session-savings-track" aria-label="Cumulative reduction percentage">
+                            <div id="sessionSavingsBar" class="session-savings-fill"></div>
+                        </div>
+                        <div class="session-metrics-grid">
+                            <div><span>Optimized Original Size</span><strong id="sessionOriginalSize">0 B</strong></div>
+                            <div><span>Final WebP Size</span><strong id="sessionFinalSize">0 B</strong></div>
+                            <div><span>Total Saved</span><strong id="sessionSavings">0 B</strong></div>
+                            <div><span>Cumulative Reduction</span><strong id="sessionReduction">0.00%</strong></div>
+                            <div><span>Compression Attempts</span><strong id="sessionAttempts">0</strong></div>
+                            <div><span>Total Time</span><strong id="sessionTime">0.00 s</strong></div>
+                            <div><span>Average Time per File</span><strong id="sessionAverageTime">0.00 s</strong></div>
+                            <div><span>Average Speed</span><strong id="sessionSpeed">0.00 files/min</strong></div>
+                        </div>
+                    </section>
+                    <div class="results-actions">
+                        <button class="btn btn-secondary" id="btnOpenFolder">
+                            📂 Open Output Folder
+                        </button>
+                        <button class="btn btn-primary" id="btnNewBatch">
+                            New Optimization
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- About Window -->
+    <div class="about-overlay" id="aboutOverlay" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" style="display:none;">
+        <section class="about-window">
+            <button class="about-close" id="btnAboutClose" aria-label="Close">×</button>
+            <img class="about-logo" src="../../../Assets/logo.png" alt="IMAGE OPTIMIZER">
+            <h2 id="aboutTitle">IMAGE OPTIMIZER</h2>
+            <p class="about-subtitle">Smart Image Optimization</p>
+            <div class="about-details">
+                <div><strong>Version:</strong><span>1.0</span></div>
+                <div><strong>Platform:</strong><span>Windows</span></div>
+                <div><strong>Technology:</strong><span>Python · PySide6 · Qt WebEngine</span></div>
+                <div><strong>Recommended Format:</strong><span>WebP</span></div>
+            </div>
+            <div class="about-divider"></div>
+            <div class="about-developer-label">DEVELOPED BY</div>
+            <img class="about-developer" src="../../../Assets/Pablo_Tellez_A.png" alt="Pablo Téllez A.">
+            <p class="about-location">Tarija - Bolivia · 2026</p>
+            <div class="about-divider"></div>
+        </section>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

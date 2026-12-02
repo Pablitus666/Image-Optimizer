@@ -1,0 +1,120 @@
+
+# ==============================
+# IMAGE OPTIMIZER - Git ignore
+# ==============================
+
+# --- Photoshop / Adobe source files ---
+*.[pP][sS][dD]
+
+# --- Python bytecode and caches ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# --- Virtual environments ---
+.venv/
+venv/
+ENV/
+env/
+
+# --- Packaging / build artifacts ---
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+*.spec.bak
+
+# --- PyInstaller ---
+# Se conserva image_optimizer.spec como archivo fuente.
+# Se excluyen los artefactos generados.
+
+# --- Executables and binary distributions ---
+*.exe
+*.dll
+*.msi
+*.msix
+*.appx
+
+# --- Digital certificates and private keys ---
+# Certificados públicos y privados
+*.cer
+*.crt
+*.der
+*.pfx
+*.p12
+*.p7b
+*.p7c
+*.spc
+*.pvk
+*.key
+
+# Material criptográfico adicional
+*.jks
+*.keystore
+*.kdb
+*.sst
+*.pem
+
+# --- Signing scripts / sensitive files ---
+# Contiene información privada del proceso de firma.
+firmar_app.ps1
+
+# --- Tests / coverage / quality tools ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.pytype/
+.ruff_cache/
+
+# --- Logs and temporary files ---
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*~
+
+# --- Generated reports / local benchmark output ---
+reporte_optimizacion.csv
+benchmark_results/
+benchmark_output/
+benchmark_work/
+*.prof
+
+# --- IDEs and editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+
+# --- Operating systems ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Local environment / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Keep project source assets tracked ---
+# No ignorar:
+# images/Preview.png
+# images/screenshot.png
+# Assets/
+# config.json
+# image_optimizer.spec
+# requirements.txt
+# Tests/

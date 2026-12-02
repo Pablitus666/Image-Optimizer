@@ -1,0 +1,73 @@
+{
+    "default_quality": 80,
+    "default_method": 6,
+    "input_extensions": [
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".webp",
+        ".avif"
+    ],
+    "output_extension": ".webp",
+    "metadata": {
+        "preserve_icc": true,
+        "preserve_exif": true,
+        "remove_orientation_after_transpose": true
+    },
+    "protections": {
+        "prefer_original_if_heavier": false,
+        "skip_if_already_optimized": false,
+        "min_savings_percent": 0.0
+    },
+    "jpeg": {
+        "background_color": [
+            255,
+            255,
+            255
+        ],
+        "subsampling": "4:2:0",
+        "progressive": false
+    },
+    "profiles": {
+        "gallery-main": {
+            "desktop": {
+                "max_width": 1200,
+                "max_height": 800,
+                "quality": 82,
+                "method": 6,
+                "suffix": "_desktop"
+            },
+            "mobile": {
+                "max_width": 600,
+                "max_height": 900,
+                "quality": 80,
+                "method": 6,
+                "suffix": "_mobile"
+            }
+        },
+        "gallery-extra": {
+            "max_width": 900,
+            "max_height": 1350,
+            "quality": 80,
+            "method": 6,
+            "suffix": ""
+        },
+        "profile": {
+            "desktop": {
+                "max_width": 800,
+                "max_height": 800,
+                "quality": 82,
+                "method": 6,
+                "suffix": "_desktop"
+            },
+            "mobile": {
+                "max_width": 400,
+                "max_height": 400,
+                "quality": 80,
+                "method": 6,
+                "suffix": "_mobile"
+            }
+        },
+        "custom": {}
+    }
+}
